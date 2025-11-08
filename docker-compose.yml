@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  backend:
+    build: 
+      context: .
+      dockerfile: ./Dockerfile-backend
+    hostname: backend-hostname
+    volumes:
+      - ./backend:/app
+    ports:
+      - "5000:5000"
+    networks: 
+      - todo-network
+
+  frontend: 
+    build: 
+      context: .
+      dockerfile: Dockerfile-frontend
+    hostname: frontend-hostname
+    volumes:
+      - ./frontend:/app
+    environment:
+      - BACKEND_API_URL=http://backend-hostname:5000
+    ports:
+      - "5001:5001"
+    links:
+      - backend
+    depends_on:
+      - backend
+    networks: 
+      - todo-network
+
+networks:
+  todo-network: {}

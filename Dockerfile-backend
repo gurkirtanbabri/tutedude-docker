@@ -1,0 +1,11 @@
+FROM python:3.10.19-alpine3.22
+
+ADD backend/requirements.txt /app/requirements.txt
+RUN pip install -r /app/requirements.txt
+
+ADD backend/ /app/
+
+WORKDIR /app
+
+ENTRYPOINT [ "python" ]
+CMD [ "app.py" ]
